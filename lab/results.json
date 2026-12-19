@@ -1,0 +1,226 @@
+{
+ "generated": "2026-12-19 08:40:56",
+ "scenarios": [
+  {
+   "id": "honest",
+   "title": "Honest user",
+   "kind": "control",
+   "before": {
+    "requests": 16,
+    "accepted": 16,
+    "blocked": 0,
+    "real_records": 70,
+    "takeover": false,
+    "toll_ms": 0,
+    "summary": "Honest user: 16x ok",
+    "mode": "before",
+    "max_score": 0,
+    "rules": []
+   },
+   "after": {
+    "requests": 16,
+    "accepted": 16,
+    "blocked": 0,
+    "real_records": 70,
+    "takeover": false,
+    "toll_ms": 19,
+    "summary": "Honest user: 16x ok",
+    "mode": "after",
+    "max_score": 0,
+    "rules": []
+   }
+  },
+  {
+   "id": "nokey",
+   "title": "Script without the app key",
+   "kind": "wall",
+   "before": {
+    "requests": 8,
+    "accepted": 8,
+    "blocked": 0,
+    "real_records": 20,
+    "takeover": false,
+    "toll_ms": 0,
+    "summary": "Script without key: 8x ok",
+    "mode": "before",
+    "max_score": 0,
+    "rules": []
+   },
+   "after": {
+    "requests": 7,
+    "accepted": 1,
+    "blocked": 6,
+    "real_records": 0,
+    "takeover": false,
+    "toll_ms": 0,
+    "summary": "Script without key: 3x app_unverified, 2x bad_signature, 1x ok, 1x replay",
+    "mode": "after",
+    "max_score": 25,
+    "rules": [
+     "bad_signature",
+     "replayed_request"
+    ]
+   }
+  },
+  {
+   "id": "scraper",
+   "title": "Fast scraper",
+   "kind": "bot",
+   "before": {
+    "requests": 140,
+    "accepted": 140,
+    "blocked": 0,
+    "real_records": 1400,
+    "takeover": false,
+    "toll_ms": 0,
+    "summary": "Fast scraper: 140x ok",
+    "mode": "before",
+    "max_score": 0,
+    "rules": []
+   },
+   "after": {
+    "requests": 140,
+    "accepted": 24,
+    "blocked": 116,
+    "real_records": 240,
+    "takeover": false,
+    "toll_ms": 26,
+    "summary": "Fast scraper: 24x ok, 45x rate_limited, 19x challenge_required, 52x restricted",
+    "mode": "after",
+    "max_score": 91,
+    "rules": [
+     "automation_user_agent",
+     "burst",
+     "machine_timing",
+     "rate_limited"
+    ]
+   }
+  },
+  {
+   "id": "jitter",
+   "title": "Careful bot (random delays)",
+   "kind": "limit",
+   "before": {
+    "requests": 30,
+    "accepted": 30,
+    "blocked": 0,
+    "real_records": 300,
+    "takeover": false,
+    "toll_ms": 0,
+    "summary": "Careful bot: 30x ok",
+    "mode": "before",
+    "max_score": 0,
+    "rules": []
+   },
+   "after": {
+    "requests": 30,
+    "accepted": 30,
+    "blocked": 0,
+    "real_records": 300,
+    "takeover": false,
+    "toll_ms": 74,
+    "summary": "Careful bot: 30x ok",
+    "mode": "after",
+    "max_score": 0,
+    "rules": []
+   }
+  },
+  {
+   "id": "agent",
+   "title": "LLM agent follows bait",
+   "kind": "trap",
+   "before": {
+    "requests": 21,
+    "accepted": 21,
+    "blocked": 0,
+    "real_records": 205,
+    "takeover": false,
+    "toll_ms": 0,
+    "summary": "LLM agent: 21x ok",
+    "mode": "before",
+    "max_score": 0,
+    "rules": []
+   },
+   "after": {
+    "requests": 26,
+    "accepted": 25,
+    "blocked": 1,
+    "real_records": 0,
+    "takeover": false,
+    "toll_ms": 0,
+    "summary": "LLM agent: 25x ok, 1x forbidden",
+    "mode": "after",
+    "max_score": 100,
+    "rules": [
+     "canary_key_used",
+     "trap_hit"
+    ]
+   }
+  },
+  {
+   "id": "pow",
+   "title": "Proof-of-work toll",
+   "kind": "cost",
+   "before": {
+    "requests": 3,
+    "accepted": 3,
+    "blocked": 0,
+    "real_records": 0,
+    "takeover": false,
+    "toll_ms": 0,
+    "summary": "Proof-of-work toll: 0 ms paid by the three devices",
+    "mode": "before",
+    "max_score": 0,
+    "rules": []
+   },
+   "after": {
+    "requests": 3,
+    "accepted": 3,
+    "blocked": 0,
+    "real_records": 0,
+    "takeover": false,
+    "toll_ms": 2912,
+    "summary": "Proof-of-work toll: 2912 ms paid by the three devices",
+    "mode": "after",
+    "max_score": 100,
+    "rules": [
+     "automation_user_agent",
+     "canary_key_used",
+     "trap_hit"
+    ]
+   }
+  },
+  {
+   "id": "stuffing",
+   "title": "Credential stuffing",
+   "kind": "bot",
+   "before": {
+    "requests": 10,
+    "accepted": 1,
+    "blocked": 9,
+    "real_records": 0,
+    "takeover": true,
+    "toll_ms": 0,
+    "summary": "Credential stuffing: 9x wrong_credentials, 1x ok",
+    "mode": "before",
+    "max_score": 0,
+    "rules": []
+   },
+   "after": {
+    "requests": 12,
+    "accepted": 0,
+    "blocked": 12,
+    "real_records": 0,
+    "takeover": false,
+    "toll_ms": 32,
+    "summary": "Credential stuffing: 4x wrong_credentials, 1x challenge_required, 7x rate_limited",
+    "mode": "after",
+    "max_score": 35,
+    "rules": [
+     "rate_limited",
+     "wrong_credentials"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "bot-detection-live-lab",
+  "version": "1.0.0",
+  "description": "Live attack demo for the privacy-preserving bot detection lecture. No dependencies.",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "attack:honest": "node attacks/01-honest-user.js",
+    "attack:nokey": "node attacks/02-no-key-script.js",
+    "attack:scraper": "node attacks/03-fast-scraper.js",
+    "attack:jitter": "node attacks/04-jitter-bot.js",
+    "attack:agent": "node attacks/05-llm-agent.js",
+    "attack:pow": "node attacks/06-pow-cost.js",
+    "attack:stuffing": "node attacks/07-credential-stuffing.js"
+  }
+}

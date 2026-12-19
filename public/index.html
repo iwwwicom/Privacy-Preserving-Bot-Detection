@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- public/index.html is the only page of the demo. It is plain HTML and only defines the empty frame. -->
+<!-- Everything inside the containers with the ids cards, gauges, reasons, strip, tally, reqs, powchart, mazechart and say is created by app.js. -->
+<!-- style.css gives the frame its look. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot detection live lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Header: the title, one sentence of explanation and a status pill (backend running or not). app.js fills the pill. -->
+<header>
+  <div>
+    <h1>Bot detection live lab</h1>
+    <p class="sub">Each button launches a real attack script against the running backend. What you see is the backend's own answer and its own risk score.</p>
+  </div>
+  <div id="status" class="pill">connecting...</div>
+</header>
+
+<main>
+  <!-- Left column: one card per attack. app.js builds the cards from the scenario list that the server sends. -->
+  <!-- The Stop and Clear buttons are under the cards. -->
+  <section id="attacks" aria-label="Attacks">
+    <h2>Attacks</h2>
+    <div id="cards"></div>
+    <div class="row">
+      <button id="stop" class="ghost">Stop attack</button>
+      <button id="clear" class="ghost">Clear screen</button>
+    </div>
+    <p id="feednote" class="note"></p>
+  </section>
+
+  <!-- Right column: the live view of the attack that is running. -->
+  <section id="stage" aria-label="Live view">
+    <!-- Banner: shows Running, Finished or the instruction text. -->
+    <div id="banner" class="banner">Pick an attack on the left.</div>
+
+    <!-- Panel 1: the risk gauges. One gauge for the network address, one for each device and one for the account. -->
+    <!-- They are created when the first risk line for that key arrives. The scale marks the tier limits 30, 50, 70 (flag) and 90. -->
+    <div class="panel">
+      <h2>Risk score <span class="hint">0 to 100, from the backend's risk log</span></h2>
+      <div id="gauges"></div>
+      <div class="scale">
+        <span style="left:0%">0</span><span style="left:30%">30</span><span style="left:50%">50</span><span style="left:70%">70 flag</span><span style="left:90%">90</span>
+      </div>
+      <div id="tiernote" class="note"></div>
+    </div>
+
+    <!-- Two panels side by side. Left: why the score moved, one line for every rule that fired, taken from the backend's own log. -->
+    <!-- Right: the requests, shown as a strip of coloured squares (green ok, amber work required, red refused, blue decoy), -->
+    <!-- a tally and a list. -->
+    <div class="grid2">
+      <div class="panel">
+        <h2>Why the score moved <span class="hint">one line per rule that fired</span></h2>
+        <ul id="reasons" class="feed"></ul>
+      </div>
+      <div class="panel">
+        <h2>Requests <span class="hint" id="reqcount"></span></h2>
+        <div id="strip" class="strip"></div>
+        <div id="tally" class="tally"></div>
+        <div id="reqs" class="reqs"></div>
+      </div>
+    </div>
+
+    <!-- Two charts drawn by app.js as SVG. Left: the proof-of-work toll. Right: the endless export trap. -->
+    <div class="grid2">
+      <div class="panel">
+        <h2>Proof-of-work toll <span class="hint">milliseconds to solve, by difficulty</span></h2>
+        <svg id="powchart" viewBox="0 0 420 200" role="img" aria-label="Proof of work cost chart"></svg>
+        <div id="pownote" class="note"></div>
+      </div>
+      <div class="panel">
+        <h2>Endless export <span class="hint">the trap that never finishes</span></h2>
+        <svg id="mazechart" viewBox="0 0 420 200" role="img" aria-label="Maze progress chart"></svg>
+        <div id="mazenote" class="note"></div>
+      </div>
+    </div>
+
+    <!-- Narration panel: the sentences that the attack script says about itself. -->
+    <div class="panel">
+      <h2>What the attacker is doing</h2>
+      <ul id="say" class="feed say"></ul>
+    </div>
+  </section>
+</main>
+<!-- All the logic is in app.js. It opens the live event stream and draws whatever arrives. -->
+<script src="app.js"></script>
+</body>
+</html>

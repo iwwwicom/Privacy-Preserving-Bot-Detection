@@ -1,0 +1,18 @@
+/* modes.css - the mode bar (real backend / test backend, before / after) and the before-vs-after table.
+   Added to the page by server.js. Uses the colour variables of style.css. */
+[hidden]{display:none!important}
+#modebar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:10px 28px;border-bottom:1px solid var(--line);background:var(--paper)}
+#modebar .seg{display:flex;align-items:center;gap:0}
+#modebar .seg b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:8px}
+#modebar .seg button{background:var(--panel);color:var(--blue);border-radius:0;margin-left:-1px;padding:6px 14px}
+#modebar .seg button:first-of-type{border-radius:5px 0 0 5px}
+#modebar .seg button:last-of-type{border-radius:0 5px 5px 0}
+#modebar .seg button.on{background:var(--blue);color:#fff}
+#modebar #seg-test button[data-mode="before"].on{background:var(--red);border-color:var(--red)}
+#modebar #seg-test button[data-mode="after"].on{background:var(--green);border-color:var(--green)}
+#modenote{color:var(--muted);font-size:13px;flex:1;min-width:260px}
+#cmp table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+#cmp th,#cmp td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+#cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#cmp td.bad{color:var(--red)}#cmp td.good{color:var(--green);font-weight:600}#cmp td.same{color:var(--amber);font-weight:600}
+#cmp .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}

@@ -1,0 +1,72 @@
+/* Light "paper" look that matches the lecture slides. Colours are the same as the deck:
+   ink 1F2933, paper FAF8F3, blue 1D4E89, amber B7791F, red B42318, green 2F6B4F. */
+/* Colour variables. --t0 to --t4 are the five tier colours of the gauge, from calm green to alarm red. */
+:root{--ink:#1F2933;--paper:#FAF8F3;--panel:#fff;--line:#D9D4C7;--muted:#5F6B7A;--blue:#1D4E89;--amber:#B7791F;--red:#B42318;--green:#2F6B4F;
+  --t0:#9DB8A8;--t1:#6E9A82;--t2:#B7791F;--t3:#D2776D;--t4:#B42318}
+/* Reset and page defaults. box-sizing keeps padding inside the stated width. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Calibri,Segoe UI,system-ui,sans-serif}
+/* Header and headings. */
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 28px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font:700 26px Cambria,Georgia,serif;margin:0}
+h2{font:700 16px Cambria,Georgia,serif;margin:0 0 10px}
+.sub{margin:4px 0 0;color:var(--muted);max-width:760px}
+.hint{font:400 12px Calibri,sans-serif;color:var(--muted);margin-left:8px}
+/* The status pill at the top right. ok is green, warn is amber and bad is red. */
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;white-space:nowrap;background:var(--paper)}
+.pill.ok{color:var(--green);border-color:var(--green)}.pill.warn{color:var(--amber);border-color:var(--amber)}.pill.bad{color:var(--red);border-color:var(--red)}
+/* Page layout. Two columns on a wide screen: the attack list (330 px) and the live view. The list stays in view when you scroll. */
+main{display:grid;grid-template-columns:330px 1fr;gap:20px;padding:20px 28px;align-items:start}
+#attacks{position:sticky;top:12px}
+/* Attack cards and buttons. The solid button runs an attack. The ghost and alt buttons are quieter (Stop, Clear, Replay). */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.card h3{margin:0 0 2px;font-size:15px}.card p{margin:0 0 8px;color:var(--muted);font-size:13px}
+.card .tag{float:right;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+button{font:600 14px Calibri,sans-serif;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:5px;padding:7px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.ghost{background:transparent;color:var(--blue)}
+button.alt{background:transparent;color:var(--muted);border-color:var(--line);margin-left:6px}
+.row{display:flex;gap:8px}
+.note{color:var(--muted);font-size:12.5px;margin-top:6px}
+/* Banner and panels. The banner border colour shows the state: blue is idle, amber is running and green is finished. */
+.banner{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;padding:12px 16px;margin-bottom:14px;font-weight:600}
+.banner.running{border-left-color:var(--amber)}.banner.done{border-left-color:var(--green)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:14px}
+/* grid2 puts two panels side by side. */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2 .panel{margin-bottom:14px;min-width:0}
+/* risk gauges: a five-band bar and a marker that slides to the score */
+/* Gauge. The bar is five coloured bands (30, 20, 20, 20 and 10 percent wide, matching the tier limits). */
+/* The marker is the round dot. app.js sets its left value and the transition makes it slide smoothly. */
+.gauge{margin:10px 0 18px}
+.gauge .name{display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px}
+.gauge .name small{font-weight:400;color:var(--muted)}
+.bar{position:relative;height:16px;display:flex;border-radius:3px;overflow:visible}
+.bar i{display:block;height:100%}
+.bar i:nth-child(1){width:30%;background:var(--t0)}.bar i:nth-child(2){width:20%;background:var(--t1)}
+.bar i:nth-child(3){width:20%;background:var(--t2)}.bar i:nth-child(4){width:20%;background:var(--t3)}.bar i:nth-child(5){width:10%;background:var(--t4)}
+.mk{position:absolute;top:-6px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:700 11px Calibri;transition:left .7s cubic-bezier(.2,.8,.2,1)}
+.scale{position:relative;height:16px;font-size:11px;color:var(--muted)}.scale span{position:absolute;transform:translateX(-50%)}
+.scale span:first-child{transform:none}
+.eff{font-size:12.5px;color:var(--muted);margin-top:6px}
+/* Lists. The why-did-the-score-move feed, the points label (plus) and the narration list (say). */
+.feed{list-style:none;margin:0;padding:0;max-height:250px;overflow:auto}
+.feed li{padding:5px 0;border-bottom:1px solid #eee8da;font-size:13.5px}
+.feed li b{font-family:Consolas,monospace;font-size:13px}
+.plus{display:inline-block;min-width:44px;font-weight:700;color:var(--red)}
+.say li{color:var(--ink)}.say li small{color:var(--muted)}
+/* Request strip. Each small square is one request. Green is ok, amber (w) is work required or rate limited, */
+/* red (b) is refused and blue (t) is a decoy. */
+.strip{display:flex;flex-wrap:wrap;gap:2px;min-height:22px;margin-bottom:8px}
+.strip i{width:9px;height:9px;border-radius:2px;background:var(--green)}
+.strip i.w{background:var(--amber)}.strip i.b{background:var(--red)}.strip i.t{background:var(--blue)}
+.tally{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+/* Request list. The text colour follows the status family: 2xx green, 4xx amber, 5xx red. */
+.reqs{max-height:190px;overflow:auto;font:12px Consolas,monospace}
+.reqs div{padding:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s2{color:var(--green)}.s4{color:var(--amber)}.s5{color:var(--red)}
+/* SVG charts scale to the width of their panel. */
+svg{width:100%;height:auto;display:block}
+svg text{font:11px Calibri,sans-serif;fill:#5F6B7A}
+/* On a narrow screen everything stacks into one column. */
+@media(max-width:1000px){main{grid-template-columns:1fr}#attacks{position:static}.grid2{grid-template-columns:1fr}}
